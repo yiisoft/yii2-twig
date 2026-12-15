@@ -1,7 +1,12 @@
 Yii Framework 2 twig extension Change Log
 =========================================
 
-3.0.0 under development
+3.1.0 under development
+-----------------------
+
+
+
+3.0.0 December 15, 2026
 -----------------------
 
 - Enh #162: Applying Yii2 coding standards (@s1lver)
