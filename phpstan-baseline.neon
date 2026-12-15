@@ -103,13 +103,13 @@ parameters:
 			path: src/Extension.php
 
 		-
-			message: '#^Parameter \#1 \$function of function call_user_func expects callable\(\)\: mixed, array\{string, string\} given\.$#'
+			message: '#^Parameter \#1 \$callback of function call_user_func expects callable\(\)\: mixed, array\{string, string\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Extension.php
 
 		-
-			message: '#^Parameter \#1 \$function of function call_user_func_array expects callable\(\)\: mixed, array\{string, string\} given\.$#'
+			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{string, string\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Extension.php
@@ -133,8 +133,8 @@ parameters:
 			path: src/Extension.php
 
 		-
-			message: '#^Instanceof between Twig\\Node\\Node and Twig\\Node\\Expression\\FunctionExpression will always evaluate to false\.$#'
-			identifier: instanceof.alwaysFalse
+			message: '#^Strict comparison using \!\=\= between Twig\\Node\\Node and null will always evaluate to true\.$#'
+			identifier: notIdentical.alwaysTrue
 			count: 1
 			path: src/Optimizer.php
 
@@ -161,12 +161,6 @@ parameters:
 			identifier: missingType.property
 			count: 1
 			path: src/Profile.php
-
-		-
-			message: '#^Call to static method getAttribute\(\) on an unknown class Twig\\Extension\\CoreExtension\.$#'
-			identifier: class.notFound
-			count: 1
-			path: src/Template.php
 
 		-
 			message: '#^Method yii\\twig\\Template\:\:attribute\(\) has parameter \$arguments with no value type specified in iterable type array\.$#'
@@ -367,12 +361,6 @@ parameters:
 			path: src/ViewRenderer.php
 
 		-
-			message: '#^Method ReflectionClass\<object\>\:\:getStaticPropertyValue\(\) invoked with 1 parameter, 2 required\.$#'
-			identifier: arguments.count
-			count: 1
-			path: src/ViewRendererStaticClassProxy.php
-
-		-
 			message: '#^Method yii\\twig\\ViewRendererStaticClassProxy\:\:__call\(\) has parameter \$arguments with no value type specified in iterable type array\.$#'
 			identifier: missingType.iterableValue
 			count: 1
@@ -385,7 +373,7 @@ parameters:
 			path: src/ViewRendererStaticClassProxy.php
 
 		-
-			message: '#^Parameter \#1 \$function of function call_user_func_array expects callable\(\)\: mixed, array\{mixed, string\} given\.$#'
+			message: '#^Parameter \#1 \$callback of function call_user_func_array expects callable\(\)\: mixed, array\{mixed, string\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/ViewRendererStaticClassProxy.php

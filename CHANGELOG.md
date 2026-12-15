@@ -5,7 +5,9 @@ Yii Framework 2 twig extension Change Log
 -----------------------
 
 - Enh #162: Applying Yii2 coding standards (@s1lver)
-- Enh #162: Raise min version to PHP 7.4 (@s1lver)
+- Enh #173: Raise min version to PHP 8.3 (@s1lver)
+- Enh #173: Raise min version to `twig/twig` 3.31 (@s1lver)
+- Enh #173: Raise min version to `yiisoft/yii2` 2.0.55 (@s1lver)
 
 
 2.5.1 February 13, 2025
