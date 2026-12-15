@@ -1,7 +1,15 @@
 <?php
 
+/**
+ * @link https://www.yiiframework.com/
+ * @copyright Copyright (c) 2008 Yii Software LLC
+ * @license https://www.yiiframework.com/license/
+ */
+
 namespace yiiunit\twig\data;
 
+use Override;
+use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 use yii\db\Connection;
 
@@ -16,17 +24,15 @@ use yii\db\Connection;
  */
 class Order extends ActiveRecord
 {
-    public static $db;
+    private static ?Connection $db = null;
 
-    public static function getDb()
+    #[Override]
+    public static function getDb(): Connection
     {
-        if (static::$db === null) {
-            static::$db = new Connection(['dsn' => 'sqlite::memory:']);
-        }
-        return static::$db;
+        return self::$db ??= new Connection(['dsn' => 'sqlite::memory:']);
     }
 
-    public static function setUp()
+    public static function setUp(): void
     {
         static::getDb()->createCommand(<<<SQL
 CREATE TABLE "order" (
@@ -40,12 +46,14 @@ SQL
         )->execute();
     }
 
-    public static function tableName()
+    #[Override]
+    public static function tableName(): string
     {
         return 'order';
     }
 
-    public function getCustomer()
+    /** @return ActiveQuery<Order> */
+    public function getCustomer(): ActiveQuery
     {
         return $this->hasOne(Order::class, ['id' => 'customer_id']);
     }

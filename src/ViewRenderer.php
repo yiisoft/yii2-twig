@@ -187,27 +187,23 @@ class ViewRenderer extends BaseViewRenderer
             $this->setLexerOptions($this->lexerOptions);
         }
 
+        $level = ob_get_level();
         $content = $this->twig->render(pathinfo($file, PATHINFO_BASENAME), $params);
-        /**
-         * Hack to work with twig3.9.
-         * Explanation:
-         * Twig 3.9 does not hold the contents of the template in the output buffer anymore,
-         * but it still reads the contents from it (if we stick to use `use_yield` false)
-         * (it was an internal implementation and this package relied on this fact)
-         * This means that when the endPage method in the yii2 View class wants to read the output buffer
-         * to replace the placeholders it will be empty, because twig has already emptied it (and does not hold its state anymore).
-         *
-         * By not doing anything in the twig function call yet (see yii\twig\Extension::viewHelper), we can work around this limitation
-         * by calling the endPage function with the twig render results in the buffer after twig has already done its work.
-         */
         if ($this->extension->withViewEndPage()) {
-            // $view->endPage will end the current buffer when calling ob_get_clean and echo the modified(replaced placeholders) contents.
-            // this means that we need 2 levels deep output buffer.
-            ob_start();
-            ob_start();
-            echo $content;
-            $view->endPage();
-            $content = ob_get_clean();
+            // Reuse the buffer left open by beginPage().
+            if (ob_get_level() === $level) {
+                ob_start();
+            }
+            try {
+                ob_start();
+                echo $content;
+                $view->endPage();
+                $content = ob_get_clean();
+            } finally {
+                while (ob_get_level() > $level) {
+                    ob_end_clean();
+                }
+            }
         }
 
         return $content;
