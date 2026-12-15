@@ -37,10 +37,7 @@ class Extension extends AbstractExtension
      */
     protected $widgets = [];
     /**
-     * Little hack to work with twig 3.9
-     * see explanation at the end of yii\twig\ViewRenderer::render function
-     *
-     * @var bool
+     * @var bool Defer endPage() until Twig finishes rendering.
      */
     protected $viewEndPage = false;
 

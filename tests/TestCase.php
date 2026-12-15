@@ -8,6 +8,8 @@
 
 namespace yiiunit\twig;
 
+use Override;
+use yii\web\Application;
 use yii\di\Container;
 use yii\helpers\ArrayHelper;
 use Yii;
@@ -17,19 +19,17 @@ use Yii;
  */
 abstract class TestCase extends \PHPUnit\Framework\TestCase
 {
-    /**
-     * Clean up after test.
-     * By default the application created with [[mockApplication]] will be destroyed.
-     */
+    #[Override]
     protected function tearDown(): void
     {
         parent::tearDown();
         $this->destroyApplication();
     }
 
-    protected function mockWebApplication($config = [], $appClass = '\yii\web\Application')
+    /** @param array<string, mixed> $config */
+    protected function mockWebApplication(array $config = []): void
     {
-        new $appClass(ArrayHelper::merge([
+        new Application(ArrayHelper::merge([
             'id' => 'testapp',
             'basePath' => __DIR__,
             'vendorPath' => dirname(__DIR__) . '/vendor',
@@ -47,9 +47,6 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
         ], $config));
     }
 
-    /**
-     * Destroys application in Yii::$app by setting it to null.
-     */
     protected function destroyApplication(): void
     {
         Yii::$app = null;
