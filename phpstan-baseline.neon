@@ -145,6 +145,12 @@ parameters:
 			path: src/Profile.php
 
 		-
+			message: '#^Constructor of class yii\\twig\\Profile has an unused parameter \$profile\.$#'
+			identifier: constructor.unusedParameter
+			count: 1
+			path: src/Profile.php
+
+		-
 			message: '#^Property yii\\twig\\Profile\:\:\$profiler has no type specified\.$#'
 			identifier: missingType.property
 			count: 1
@@ -171,12 +177,6 @@ parameters:
 		-
 			message: '#^Cannot access property \$charset on yii\\console\\Application\|yii\\web\\Application\<yii\\web\\IdentityInterface\>\|null\.$#'
 			identifier: property.nonObject
-			count: 1
-			path: src/ViewRenderer.php
-
-		-
-			message: '#^Class yii\\base\\Theme referenced with incorrect case\: Yii\\base\\Theme\.$#'
-			identifier: class.nameCase
 			count: 1
 			path: src/ViewRenderer.php
 
@@ -303,6 +303,12 @@ parameters:
 		-
 			message: '#^Parameter \#2 \$theme of method yii\\twig\\ViewRenderer\:\:addFallbackPaths\(\) expects yii\\base\\Theme\|null, array\|string\|yii\\base\\Theme\|null given\.$#'
 			identifier: argument.type
+			count: 1
+			path: src/ViewRenderer.php
+
+		-
+			message: '#^Parameter \$theme of method yii\\twig\\ViewRenderer\:\:addFallbackPaths\(\) has invalid type Yii\\base\\Theme\.$#'
+			identifier: class.notFound
 			count: 1
 			path: src/ViewRenderer.php
 
